@@ -999,7 +999,8 @@
       <!-- Real macOS App Screenshots -->
       <div class="screenshot-gallery">
         <div class="screenshot-tabs" role="tablist" aria-label="App screenshots">
-          <button class="screenshot-tab active" onclick="showShot('main', this)" type="button">Main App Window</button>
+          <button class="screenshot-tab active" onclick="showShot('main', this)" type="button">Videos (720p HEVC)</button>
+          <button class="screenshot-tab" onclick="showShot('livephotos', this)" type="button">Live Photos (20.45 GB Reclaimable)</button>
           <button class="screenshot-tab" onclick="showShot('welcome', this)" type="button">Privacy &amp; Safety Guide</button>
         </div>
         <div class="screenshot-frame">
@@ -1340,7 +1341,12 @@
   <script>
     function showShot(which, btn) {
       const img = document.getElementById('appScreenshot');
-      img.src = which === 'welcome' ? 'screenshot-welcome.png' : 'screenshot-main.png';
+      const map = {
+        main: 'screenshot-main.png',
+        livephotos: 'screenshot-livephotos.png',
+        welcome: 'screenshot-welcome.png'
+      };
+      img.src = map[which] || 'screenshot-main.png';
       document.querySelectorAll('.screenshot-tab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     }
