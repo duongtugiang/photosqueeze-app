@@ -60,6 +60,90 @@
       padding: 0 24px;
     }
 
+    /* Promo Banner */
+    .promo-bar {
+      background: linear-gradient(90deg, #0071e3, #4f46e5);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .promo-bar a {
+      text-decoration: underline;
+      margin-left: 8px;
+      font-weight: 700;
+    }
+
+    .price-strike {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-right: 4px;
+    }
+
+    .promo-pill {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .screenshot-gallery {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .screenshot-tabs {
+      display: inline-flex;
+      background: var(--bg-alt);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      gap: 4px;
+    }
+
+    .screenshot-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .screenshot-tab.active {
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .screenshot-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #d9d9df;
+      box-shadow: var(--shadow-lg);
+      background: #ffffff;
+    }
+
+    .screenshot-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
     /* Navigation */
     .nav {
       position: sticky;
@@ -874,6 +958,12 @@
 </head>
 <body>
 
+  <!-- Launch Promo Bar -->
+  <div class="promo-bar">
+    🎉 Limited-Time Launch Promo: Get PhotoSqueeze One-Time License for just <strong>$5</strong> (normally $19 — 74% off)!
+    <a href="#pricing">Claim $5 Deal →</a>
+  </div>
+
   <!-- Navigation -->
   <nav class="nav">
     <div class="container nav-inner">
@@ -902,73 +992,18 @@
       </p>
       <div class="hero-cta">
         <a href="https://github.com/duongtugiang/photosqueeze-app/releases/latest/download/PhotoSqueeze-1.0.0.dmg" class="btn btn-primary">Download DMG (macOS 14+)</a>
-        <a href="https://github.com/duongtugiang/photosqueeze-app/releases/latest/download/PhotoSqueeze-1.0.0.app.zip" class="btn btn-secondary">Download .app (.zip)</a>
+        <a href="#pricing" class="btn btn-secondary">Launch Promo — $5 One-Time <span class="promo-pill">74% OFF</span></a>
       </div>
-      <div class="hero-meta">Requires macOS Sonoma 14 or newer • <a href="https://github.com/duongtugiang/photosqueeze-app/releases" style="text-decoration: underline;">All Releases</a> • No subscription required</div>
+      <div class="hero-meta">Requires macOS Sonoma 14 or newer • <a href="https://github.com/duongtugiang/photosqueeze-app/releases/latest/download/PhotoSqueeze-1.0.0.app.zip" style="text-decoration: underline;">Download .app (.zip)</a> • <a href="https://github.com/duongtugiang/photosqueeze-app/releases" style="text-decoration: underline;">All Releases</a></div>
 
-      <!-- Native App Preview Mockup -->
-      <div class="app-window" aria-label="PhotoSqueeze macOS app preview">
-        <div class="window-chrome">
-          <div class="traffic-lights">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-          </div>
-          <div class="window-title">PhotoSqueeze — Videos</div>
-          <div class="window-toolbar-btn">Compress Selected</div>
+      <!-- Real macOS App Screenshots -->
+      <div class="screenshot-gallery">
+        <div class="screenshot-tabs" role="tablist" aria-label="App screenshots">
+          <button class="screenshot-tab active" onclick="showShot('main', this)" type="button">Main App Window</button>
+          <button class="screenshot-tab" onclick="showShot('welcome', this)" type="button">Privacy &amp; Safety Guide</button>
         </div>
-        <div class="window-body">
-          <div class="win-sidebar">
-            <div class="win-side-label">Library</div>
-            <div class="win-side-item active"><span>🎬 Videos</span><span>38</span></div>
-            <div class="win-side-item"><span>◎ Live Photos</span><span>8,136</span></div>
-            <div class="win-saved-box">
-              <strong>34.6 GB Freed</strong>
-              <span>Lifetime space saved</span>
-            </div>
-          </div>
-          <div class="win-main">
-            <div class="win-row">
-              <input type="checkbox" checked aria-label="Selected" />
-              <div class="win-thumb">▶</div>
-              <div class="win-file">
-                <strong>IMG_2259.MOV</strong>
-                <span>2023-09-27 • 14m 24s • 1920×1440</span>
-              </div>
-              <div class="win-size">1.19 GB</div>
-              <div><span class="badge-saved">Saved 842 MB</span></div>
-            </div>
-            <div class="win-row">
-              <input type="checkbox" checked aria-label="Selected" />
-              <div class="win-thumb">▶</div>
-              <div class="win-file">
-                <strong>IMG_2012.MOV</strong>
-                <span>2023-08-14 • 23m 21s • 1280×720</span>
-              </div>
-              <div class="win-size">856 MB</div>
-              <div><span class="badge-saved">Saved 591 MB</span></div>
-            </div>
-            <div class="win-row">
-              <input type="checkbox" aria-label="Unselected" />
-              <div class="win-thumb">▶</div>
-              <div class="win-file">
-                <strong>IMG_2090.MOV</strong>
-                <span>2023-09-06 • 7m 00s • 1920×1440</span>
-              </div>
-              <div class="win-size">629 MB</div>
-              <div><span class="badge-ready">Ready</span></div>
-            </div>
-            <div class="win-row">
-              <input type="checkbox" aria-label="Unselected" />
-              <div class="win-thumb">▶</div>
-              <div class="win-file">
-                <strong>IMG_1081.MOV</strong>
-                <span>2022-12-23 • 10m 56s • 720×1280</span>
-              </div>
-              <div class="win-size">596 MB</div>
-              <div><span class="badge-ready">Ready</span></div>
-            </div>
-          </div>
+        <div class="screenshot-frame">
+          <img id="appScreenshot" src="screenshot-main.png" alt="PhotoSqueeze macOS app main window showing Videos and Live Photos sidebar, 720p HEVC preset, and filters" />
         </div>
       </div>
     </div>
@@ -1142,14 +1177,15 @@
 
         <!-- One-Time Purchase -->
         <div class="price-card featured">
-          <div class="popular-tag">Most Popular • Pay Once</div>
+          <div class="popular-tag">🎉 Launch Promo • 74% OFF</div>
           <div class="price-name">Standard License</div>
           <div class="price-desc">Own PhotoSqueeze v1 forever with zero recurring fees.</div>
           <div class="price-amount">
-            <span class="num">$19</span>
+            <span class="price-strike">$19</span>
+            <span class="num">$5</span>
             <span class="period">one-time</span>
           </div>
-          <div class="price-sub">One-time payment • Own v1.x forever</div>
+          <div class="price-sub">Limited-time launch price • Own v1.x forever</div>
           <ul class="price-list">
             <li><span class="check">✓</span> <strong>Unlimited</strong> video compression &amp; Live Photo stripping</li>
             <li><span class="check">✓</span> Activate on up to <strong>2 personal Macs</strong></li>
@@ -1157,7 +1193,7 @@
             <li><span class="check">✓</span> Works 100% offline after activation</li>
             <li><span class="check">✓</span> 14-day no-questions-asked refund</li>
           </ul>
-          <a href="#" class="btn btn-primary">Buy One-Time — $19</a>
+          <a href="#" class="btn btn-primary">Claim $5 Launch Deal</a>
         </div>
 
         <!-- Yearly Updates Pass -->
@@ -1282,7 +1318,7 @@
         <p>Try PhotoSqueeze free on 5 videos or Live Photos right now—see the exact space saved on your own Mac in under two minutes.</p>
         <div class="hero-cta" style="margin-bottom: 0;">
           <a href="https://github.com/duongtugiang/photosqueeze-app/releases/latest/download/PhotoSqueeze-1.0.0.dmg" class="btn btn-primary">Download DMG (v1.0.0)</a>
-          <a href="#pricing" class="btn btn-secondary">Buy One-Time License — $19</a>
+          <a href="#pricing" class="btn btn-secondary">Claim $5 Launch Deal</a>
         </div>
       </div>
     </div>
@@ -1302,6 +1338,13 @@
   </footer>
 
   <script>
+    function showShot(which, btn) {
+      const img = document.getElementById('appScreenshot');
+      img.src = which === 'welcome' ? 'screenshot-welcome.png' : 'screenshot-main.png';
+      document.querySelectorAll('.screenshot-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
     const slider = document.getElementById('libSlider');
     const libVal = document.getElementById('libVal');
     const vidSave = document.getElementById('vidSave');
